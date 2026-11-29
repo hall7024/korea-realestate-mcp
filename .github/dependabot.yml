@@ -6,6 +6,13 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    ignore:
+      # typescript-eslint가 TS 7을 아직 지원하지 않는다 (typescript-eslint#10940)
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # 타입은 지원하는 최소 Node(engines >=22)에 맞춘다
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       dev:
         dependency-type: development
